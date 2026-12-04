@@ -48,15 +48,12 @@ Le but est de fusionner les tuiles identiques jusqu'à atteindre **2048**. Une f
 | `README.md` | Ce que vous lisez actuellement. |
 
 ## Avancement du projet 
- ⚠️ Projet en cours de développement ⚠️
+ Version : 0.0.5
 
 ## Tâches à effectuer
 
 | Tâche | Statut |
 |---|---|
-| Retirer les icônes et images inutilisées de `sources/media/` | ⬜ À faire |
-| Afficher le logo en haut du README | ⬜ À faire |
-| Indiquer la version actuelle dans « Avancement du projet » | ⬜ À faire |
 | Animation lors du déplacement et de la fusion des tuiles | ⬜ À faire |
 | Bouton « Annuler le dernier coup » | ⬜ À faire |
 | Raccourci clavier `R` pour Restart | ⬜ À faire |
