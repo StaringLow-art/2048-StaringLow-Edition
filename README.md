@@ -14,10 +14,21 @@ Projet de développement concernant la recréation du jeu 2048, réalisé dans l
 ## Outil nécessaire
 | Outil | Description |
 |---|---|
-| `Python` | `Python 3.x` (Tkinter est inclus de base). |
+| `Python` | `Python 3.x` (Tkinter est inclus de base). Pas nécessaire avec la version `.exe`. |
 | Logiciel de `code` | `VS Code`, `PyCharm` ou `Autre`. |
 
 ## Lancer le jeu
+
+### Option 1 : Version `.exe` (Windows, sans Python)
+
+| Étape | Action |
+|---|---|
+| 1. Télécharger | Récupérer `2048-StaringLow-Edition.exe` dans la dernière [Release](https://github.com/StaringLow-art/2048-StaringLow-Edition/releases/latest). |
+| 2. Lancer | Double-cliquer sur le fichier. Le meilleur score est sauvegardé dans `best_score.txt`, à côté du `.exe`. |
+
+⚠️ Windows peut afficher un avertissement SmartScreen : cliquer sur `Informations complémentaires` puis `Exécuter quand même`.
+
+### Option 2 : Avec Python
 
 | Étape | Commande / Action |
 |---|---|
@@ -47,10 +58,10 @@ Le but est de fusionner les tuiles identiques jusqu'à atteindre **2048**. Une f
 | `main.py` | Contient le code complet du jeu. |
 | `README.md` | Ce que vous lisez actuellement. |
 
-## Avancement du projet 
- Version : 0.0.5
+## Avancement du projet
+✅ Version **1.0.0** : version finie et stable du jeu.
 
-## Tâches à effectuer
+## Améliorations futures
 
 | Tâche | Statut |
 |---|---|

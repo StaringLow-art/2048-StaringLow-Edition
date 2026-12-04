@@ -2,7 +2,7 @@
 Auteur              :   StaringLow-art
 Projet              :   2048 - StaringLow Edition
 Date de création    :   03.12.2026
-Version             :   0.1.0 (gauche = Version fini et stable, centre = Ajout d'une bonne fonctionnalité dans le jeu, droite = micro modification)
+Version             :   1.0.0 (gauche = Version fini et stable, centre = Ajout d'une bonne fonctionnalité dans le jeu, droite = micro modification)
 Description         :   Ce code est une reprise d'un projet que j'avais réalisé au cours de mon apprentissage. Le projet n'étant pas fini, j'ai décidé de le reprendre et de l'améliorer.
                         Le jeu reprend les principes du jeu 2048, refait à ma façon.
 """
@@ -12,11 +12,16 @@ import tkinter as tk
 import random
 import copy
 import os
+import sys
 
-# Chemins des fichiers, calculés à partir du dossier du script (fonctionne peu importe d'où le jeu est lancé)
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))                          # Dossier où se trouve main.py
+# Chemins des fichiers, calculés à partir du dossier du jeu (fonctionne peu importe d'où le jeu est lancé)
+if getattr(sys, "frozen", False):                                               # Jeu lancé depuis le .exe
+    BASE_DIR = sys._MEIPASS                                                     # Dossier temporaire contenant les fichiers inclus dans le .exe (icône)
+    BEST_FILE = os.path.join(os.path.dirname(sys.executable), "best_score.txt") # Meilleur score sauvegardé à côté du .exe
+else:                                                                           # Jeu lancé avec python main.py
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))                      # Dossier où se trouve main.py
+    BEST_FILE = os.path.join(BASE_DIR, "sources", "best_score.txt")             # Fichier où le meilleur score est sauvegardé
 ICON_FILE = os.path.join(BASE_DIR, "sources", "media", "icons", "low_size_logo.ico")
-BEST_FILE = os.path.join(BASE_DIR, "sources", "best_score.txt")                 # Fichier où le meilleur score est sauvegardé
 
 # Configuration de la fenêtre de jeu
 root = tk.Tk()
