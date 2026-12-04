@@ -14,36 +14,36 @@ import copy
 import os
 
 # Configuration de la fenêtre de jeu
-root = Tk()
-root.geometry("400x500")
-root.resizable(False, False)                                    # Bloque la possibilité de redimensionner la fenêtre de jeu
-root.title('2048 - StaringLow Edition')
+ROOT = Tk()
+ROOT.geometry("400x500")
+ROOT.resizable(False, False)                                    # Bloque la possibilité de redimensionner la fenêtre de jeu
+ROOT.title('2048 - StaringLow Edition')
 try:
-    root.iconbitmap('sources/media/icons/low_size_logo.ico')    # Icône de la fenêtre de jeu
+    ROOT.iconbitmap('sources/media/icons/low_size_logo.ico')    # Icône de la fenêtre de jeu
 except TclError:
     pass                                                        # Icône introuvable ou format non supporté : le jeu se lance sans
-root.config(bg="#AA00FF")
+ROOT.config(bg="#AA00FF")
 
 # Variables
 BEST_FILE = "sources/best_score.txt"                            # Fichier où le meilleur score est sauvegardé
-score = 0                                                       # Score actuel
-best = 0                                                        # Meilleur score (chargé au démarrage)
-win = False                                                     # Passe à True quand le joueur atteint 2048
-random_list = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4]           # Liste permettant de faire apparaître des 2 ou des 4 dans le jeu
-# img_win = PhotoImage(file="sources/media/images/Win.png")     # Image de victoire
-# img_lose = PhotoImage(file="sources/media/images/Lose.png")   # Image de défaite
-width = 90                                                      # Espacement horizontal des étiquettes
-height = 80                                                     # Espacement vertical des étiquettes
-top = 100                                                       # Position verticale de la première ligne du tableau de jeu
+SCORE = 0                                                       # Score actuel
+BEST = 0                                                        # Meilleur score (chargé au démarrage)
+WIN = False                                                     # Passe à True quand le joueur atteint 2048
+RANDOM_LIST = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4]           # Liste permettant de faire apparaître des 2 ou des 4 dans le jeu
+# IMG_WIN = PhotoImage(file="sources/media/images/Win.png")     # Image de victoire
+# IMG_LOSE = PhotoImage(file="sources/media/images/Lose.png")   # Image de défaite
+WIDTH = 90                                                      # Espacement horizontal des étiquettes
+HEIGHT = 80                                                     # Espacement vertical des étiquettes
+TOP = 100                                                       # Position verticale de la première ligne du tableau de jeu
 
 # Tableau 2 dimensions avec des chiffres (4x4), rempli au lancement par restart()
-number = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+NUMBER = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
 
 # Tableau 2 dimensions avec des vides qui deviendront des labels
-table = [[None, None, None, None], [None, None, None, None], [None, None, None, None], [None, None, None, None]]
+TABLE = [[None, None, None, None], [None, None, None, None], [None, None, None, None], [None, None, None, None]]
 
 # Dictionnaire pour les couleurs des tuiles
-colors = {0: "#D0CECA",
+COLORS = {0: "#D0CECA",
           2: "#F7FA75",
           4: "#FFF547",
           8: "#E0C34A",
@@ -72,7 +72,7 @@ def save_best():
     try:
         os.makedirs(os.path.dirname(BEST_FILE), exist_ok=True)
         with open(BEST_FILE, "w") as f:
-            f.write(str(best))
+            f.write(str(BEST))
     except OSError:
         pass
 
@@ -81,44 +81,44 @@ def save_best():
 def display():
     for line in range(4):
         for col in range(4):
-            var = number[line][col]
-            color = colors.get(var, "#3C0A36")                  # Couleur de secours au-delà de 8192
+            var = NUMBER[line][col]
+            color = COLORS.get(var, "#3C0A36")                  # Couleur de secours au-delà de 8192
             if var == 0:
-                table[line][col].config(bg=color, text="")
+                TABLE[line][col].config(bg=color, text="")
             else:
-                table[line][col].config(bg=color, text=var)
-    label_score.config(text=f"Score: {score}")                  # Met à jour le score affiché
-    label_score_max.config(text=f"Score max: {best}")           # Met à jour le score maximum affiché
+                TABLE[line][col].config(bg=color, text=var)
+    LABEL_SCORE.config(text=f"Score: {SCORE}")                  # Met à jour le score affiché
+    LABEL_SCORE_MAX.config(text=f"Score max: {BEST}")           # Met à jour le score maximum affiché
 
 # Fonction permettant de faire apparaître un message (ou une image) de victoire ou de défaite
 def show_message(text):
-    msg_label.config(text=text)
-    msg_label.place(x=25, y=top, width=355, height=315)
-    msg_label.lift()                                            # Passe le message par-dessus le tableau de jeu
+    MSG_LABEL.config(text=text)
+    MSG_LABEL.place(x=25, y=TOP, width=355, height=315)
+    MSG_LABEL.lift()                                            # Passe le message par-dessus le tableau de jeu
 
 # Fonction permettant de cacher le message de victoire ou de défaite
 def hide_message():
-    msg_label.place_forget()                                    # Supprime l'image de victoire ou de défaite si elle est affichée
-    bt_continue.place_forget()                                  # Supprime le bouton Continue s'il est affiché
+    MSG_LABEL.place_forget()                                    # Supprime l'image de victoire ou de défaite si elle est affichée
+    BT_CONTINUE.place_forget()                                  # Supprime le bouton Continue s'il est affiché
 
 
 # Apparition aléatoire d'une tuile de 2 ou de 4 dans le tableau de jeu
 def spawn_tile():
-    empty = [(line, col) for line in range(4) for col in range(4) if number[line][col] == 0]
+    empty = [(line, col) for line in range(4) for col in range(4) if NUMBER[line][col] == 0]
     if empty:
         line, col = random.choice(empty)
-        number[line][col] = random.choice(random_list)
+        NUMBER[line][col] = random.choice(RANDOM_LIST)
 
 # Tasse une rangée de 4 cases vers le début de la liste et fusionne les tuiles identiques
 def tasse_4(row):
-    global score
+    global SCORE
     tiles = [x for x in row if x != 0]                          # Enlève les cases vides
     result = []
     i = 0
     while i < len(tiles):
         if i + 1 < len(tiles) and tiles[i] == tiles[i + 1]:     # Deux tuiles identiques : fusion
             result.append(tiles[i] * 2)
-            score += tiles[i] * 2
+            SCORE += tiles[i] * 2
             i += 2
         else:
             result.append(tiles[i])
@@ -129,71 +129,71 @@ def tasse_4(row):
 # Déplacement des tuiles vers la gauche, la droite, le haut et le bas
 def move_left():
     for line in range(4):
-        number[line] = tasse_4(number[line])
+        NUMBER[line] = tasse_4(NUMBER[line])
 
 def move_right():
     for line in range(4):
-        number[line] = tasse_4(number[line][::-1])[::-1]
+        NUMBER[line] = tasse_4(NUMBER[line][::-1])[::-1]
 
 def move_up():
     for col in range(4):
-        new = tasse_4([number[line][col] for line in range(4)])
+        new = tasse_4([NUMBER[line][col] for line in range(4)])
         for line in range(4):
-            number[line][col] = new[line]
+            NUMBER[line][col] = new[line]
 
 def move_down():
     for col in range(4):
-        new = tasse_4([number[line][col] for line in range(3, -1, -1)])
+        new = tasse_4([NUMBER[line][col] for line in range(3, -1, -1)])
         for line in range(4):
-            number[3 - line][col] = new[line]
+            NUMBER[3 - line][col] = new[line]
 
 # Vérifie s'il reste au moins un mouvement possible
 def can_move():
     for line in range(4):
         for col in range(4):
-            if number[line][col] == 0:
+            if NUMBER[line][col] == 0:
                 return True
-            if col < 3 and number[line][col] == number[line][col + 1]:
+            if col < 3 and NUMBER[line][col] == NUMBER[line][col + 1]:
                 return True
-            if line < 3 and number[line][col] == number[line + 1][col]:
+            if line < 3 and NUMBER[line][col] == NUMBER[line + 1][col]:
                 return True
     return False
 
 
 # Écran de victoire
 def game_win():
-    root.unbind("<Key>")                                        # Désactive les touches du clavier pour empêcher le joueur de continuer à jouer après la victoire
+    ROOT.unbind("<Key>")                                        # Désactive les touches du clavier pour empêcher le joueur de continuer à jouer après la victoire
     show_message("Bravo !\nTu as atteint 2048 !")
-    bt_continue.place(relx=0.5, y=top + 220, anchor="n")
-    bt_continue.lift()
+    BT_CONTINUE.place(relx=0.5, y=TOP + 220, anchor="n")
+    BT_CONTINUE.lift()
 
 # Écran de défaite
 def game_over():
-    root.unbind("<Key>")                                        # Désactive les touches du clavier pour empêcher le joueur de continuer à jouer après la défaite
-    show_message(f"Perdu !\nPlus aucun mouvement.\n\nScore : {score}")
+    ROOT.unbind("<Key>")                                        # Désactive les touches du clavier pour empêcher le joueur de continuer à jouer après la défaite
+    show_message(f"Perdu !\nPlus aucun mouvement.\n\nScore : {SCORE}")
 
 # Fonction permettant de continuer la partie après la victoire
 def continu():
     hide_message()
-    root.bind("<Key>", move)                                    # Réactive les touches du clavier pour jouer
+    ROOT.bind("<Key>", move)                                    # Réactive les touches du clavier pour jouer
 
 # Remise à 0 du jeu (restart)
 def restart():
-    global number, score, win
-    score = 0
-    win = False
-    number = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+    global NUMBER, SCORE, WIN
+    SCORE = 0
+    WIN = False
+    NUMBER = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
     spawn_tile()
     spawn_tile()
     hide_message()
-    root.bind("<Key>", move)                                    # Lie les touches du clavier à la fonction move() pour permettre le déplacement des tuiles
+    ROOT.bind("<Key>", move)                                    # Lie les touches du clavier à la fonction move() pour permettre le déplacement des tuiles
     display()                                                   # Appelle la fonction display() pour afficher les tuiles de jeu initiales
 
 # Fonction permettant de déplacer les tuiles dans le tableau de jeu
 def move(event):
-    global best, win
+    global BEST, WIN
     touch = event.keysym.lower()                                # "Left" devient "left", "A" devient "a"
-    save = copy.deepcopy(number)                                # Sauvegarde de l'état actuel du tableau de jeu avant le mouvement
+    save = copy.deepcopy(NUMBER)                                # Sauvegarde de l'état actuel du tableau de jeu avant le mouvement
 
     if touch in ("a", "left"):
         move_left()
@@ -206,56 +206,56 @@ def move(event):
     else:
         return                                                  # Autre touche : on ne fait rien
 
-    if save == number:                                          # Vérifie si le tableau de jeu a changé après le mouvement
+    if save == NUMBER:                                          # Vérifie si le tableau de jeu a changé après le mouvement
         return
 
     spawn_tile()                                                # Fait apparaître une nouvelle tuile après le mouvement
-    if score > best:
-        best = score
+    if SCORE > BEST:
+        BEST = SCORE
         save_best()
     display()
 
-    if not win and any(2048 in line for line in number):        # Vérifie si le joueur a gagné (une seule fois par partie)
-        win = True
+    if not WIN and any(2048 in line for line in NUMBER):        # Vérifie si le joueur a gagné (une seule fois par partie)
+        WIN = True
         game_win()
     elif not can_move():                                        # Vérifie si le joueur a perdu
         game_over()
 
 
 # Label de titre du jeu
-label_title = Label(root, text="2048 - StaringLow Edition", font=("Arial", 20, "bold"), bg="#AA00FF", fg="white")
-label_title.place(relx=0.5, y=45, anchor="n")
+LABEL_TITLE = Label(ROOT, text="2048 - StaringLow Edition", font=("Arial", 20, "bold"), bg="#AA00FF", fg="white")
+LABEL_TITLE.place(relx=0.5, y=45, anchor="n")
 
 # Label pour afficher le score
-label_score = Label(root, text="Score: 0", font=("Arial", 16), bg="#AA00FF", fg="white")
-label_score.place(x=10, y=10)
+LABEL_SCORE = Label(ROOT, text="Score: 0", font=("Arial", 16), bg="#AA00FF", fg="white")
+LABEL_SCORE.place(x=10, y=10)
 
 # Label pour afficher le score maximum
-label_score_max = Label(root, text="Score max: 0", font=("Arial", 16), bg="#AA00FF", fg="white")
-label_score_max.place(x=220, y=10)
+LABEL_SCORE_MAX = Label(ROOT, text="Score max: 0", font=("Arial", 16), bg="#AA00FF", fg="white")
+LABEL_SCORE_MAX.place(x=220, y=10)
 
 # Cases du tableau de jeu
 for line in range(4):
     for col in range(4):
         # Construction de chaque case sans la placer
-        table[line][col] = Label(root, width=7, height=3, borderwidth=1, relief="solid", font=("Arial", 15))
+        TABLE[line][col] = Label(ROOT, width=7, height=3, borderwidth=1, relief="solid", font=("Arial", 15))
         # Placement de chaque case dans la fenêtre par ses coordonnées en pixels
-        table[line][col].place(x=25 + width * col, y=top + height * line)
+        TABLE[line][col].place(x=25 + WIDTH * col, y=TOP + HEIGHT * line)
 
 # Crée un label qui permet de faire apparaître une image sur tkinter
-# img_label = Label(root, image=img_win, width=350, height=320, relief="solid")
+# IMG_LABEL = Label(ROOT, image=IMG_WIN, width=350, height=320, relief="solid")
 
 # Label pour afficher le message de victoire ou de défaite (créé après les cases pour passer par-dessus)
-msg_label = Label(root, font=("Arial", 18, "bold"), bg="#AA00FF", fg="white", relief="solid", borderwidth=2, justify="center")
+MSG_LABEL = Label(ROOT, font=("Arial", 18, "bold"), bg="#AA00FF", fg="white", relief="solid", borderwidth=2, justify="center")
 
 # Bouton permettant de restart le jeu
-bt_restart = Button(root, text="Restart", command=restart, font=("Arial", 12), bg="#AA00FF", fg="white")
-bt_restart.place(relx=0.5, y=450, anchor="n")
+BT_RESTART = Button(ROOT, text="Restart", command=restart, font=("Arial", 12), bg="#AA00FF", fg="white")
+BT_RESTART.place(relx=0.5, y=450, anchor="n")
 
 # Bouton permettant de continuer le jeu après la victoire
-bt_continue = Button(root, text="Continue", command=continu, font=("Arial", 12), bg="#AA00FF", fg="white")
+BT_CONTINUE = Button(ROOT, text="Continue", command=continu, font=("Arial", 12), bg="#AA00FF", fg="white")
 
 # Appel des fonctions pour le fonctionnement du jeu
-best = load_best()
+BEST = load_best()
 restart()
-root.mainloop() # Boucle principale de la fenêtre de jeu
+ROOT.mainloop() # Boucle principale de la fenêtre de jeu
