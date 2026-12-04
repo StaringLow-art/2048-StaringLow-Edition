@@ -13,16 +13,36 @@ Projet de développement concernant la recréation du jeu 2048, réalisé dans l
 ## Outil nécessaire
 | Outil | Description |
 |---|---|
-| `python` | `Aucune` |
+| `Python` | `Python 3.x` (Tkinter est inclus de base). |
 | Logiciel de `code` | `VS Code`, `PyCharm` ou `Autre`. |
 
-## Conteneu du dossier
+## Lancer le jeu
+
+| Étape | Commande / Action |
+|---|---|
+| 1. Récupérer le projet | `git clone https://github.com/StaringLow-art/2048-StaringLow-Edition.git` |
+| 2. Aller dans le dossier | `cd 2048-StaringLow-Edition` |
+| 3. Lancer le jeu | `python main.py` |
+
+## Comment jouer
+
+| Touche | Action |
+|---|---|
+| `←` ou `A` | Déplacer les tuiles vers la gauche |
+| `→` ou `D` | Déplacer les tuiles vers la droite |
+| `↑` ou `W` | Déplacer les tuiles vers le haut |
+| `↓` ou `S` | Déplacer les tuiles vers le bas |
+| `Restart` | Recommencer une nouvelle partie |
+
+Le but est de fusionner les tuiles identiques jusqu'à atteindre **2048**. Une fois gagné, le bouton `Continue` permet de continuer la partie. Le meilleur score est sauvegardé automatiquement à la fin de chaque partie.
+
+## Contenu du dossier
 
 | Élément | Rôle |
 |---|---|
-| `sources/` | Pages contenant les sources lié au code (media/images/ et media/icons/). |
-| `.gitignore` | Contient tout les éléments à ne pas inclure dans le repository GitHub. |
-| `main.py` |Contient le code complet du jeu. |
+| `sources/` | Dossier contenant les sources liées au code (media/images/ et media/icons/). |
+| `.gitignore` | Contient tous les éléments à ne pas inclure dans le repository GitHub. |
+| `main.py` | Contient le code complet du jeu. |
 | `README.md` | Ce que vous lisez actuellement. |
 
 ## Avancement du projet 

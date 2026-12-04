@@ -1,3 +1,4 @@
 *.zip
 __pycache__/
 old_main.py
+sources/best_score.txt
