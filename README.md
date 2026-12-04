@@ -1,4 +1,4 @@
-# 2048 StaringLow Edition
+# 2048 - StaringLow Edition
 
 ## Description du projet
 Projet de développement concernant la recréation du jeu 2048, réalisé dans le cadre de ma formation au Centre Professionnel du Nord vaudois à Sainte-Croix, remastered avec mes connaissances d'aujourd'hui.
