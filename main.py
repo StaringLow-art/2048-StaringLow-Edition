@@ -2,7 +2,7 @@
 Auteur              :   StaringLow-art
 Projet              :   2048 - StaringLow Edition
 Date de création    :   03.12.2026
-Version             :   0.0.5
+Version             :   0.1.0 (gauche = Version fini et stable, centre = Ajout d'une bonne fonctionnalité dans le jeu, droite = micro modification)
 Description         :   Ce code est une reprise d'un projet que j'avais réalisé au cours de mon apprentissage. Le projet n'étant pas fini, j'ai décidé de le reprendre et de l'améliorer.
                         Le jeu reprend les principes du jeu 2048, refait à ma façon.
 """
@@ -37,24 +37,24 @@ TOP = 100                                                       # Position verti
 
 # Dictionnaire pour les couleurs des tuiles
 COLORS = {0: "#D0CECA",
-          2: "#F7FA75",
-          4: "#FFF547",
-          8: "#E0C34A",
-          16: "#F5C052",
-          32: "#E0954A",
-          64: "#F4A460",
-          128: "#DAA520",
-          256: "#B8860B",
-          512: "#CD853F",
-          1024: "#D2691E",
-          2048: "#8B4513",
-          4096: "#A0522D",
+          2: "#DCCBDA",
+          4: "#C377BB",
+          8: "#E26AD6",
+          16: "#DF29CD",
+          32: "#E80DD2",
+          64: "#65075B",
+          128: "#471564",
+          256: "#7129A4",
+          512: "#AF5AEB",
+          1024: "#9D63C6",
+          2048: "#BB84B5",
+          4096: "#8B4984",
           8192: "#64155C"}
 
 # Variables (changent pendant la partie)
-score = 0                                                       # Score actuel
-best = 0                                                        # Meilleur score (chargé au démarrage)
-win = False                                                     # Passe à True quand le joueur atteint 2048
+score = 0       # Score actuel
+best = 0        # Meilleur score (chargé au démarrage) 
+win = False     # Passe à True quand le joueur atteint 2048
 
 # Tableau 2 dimensions avec des chiffres (4x4), rempli au lancement par restart()
 number = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
@@ -94,24 +94,24 @@ def display():
     for line in range(4):
         for col in range(4):
             var = number[line][col]
-            color = COLORS.get(var, "#3C0A36")                  # Couleur de secours au-delà de 8192
+            color = COLORS.get(var, "#3C0A36")                        # Couleur de secours au-delà de 8192
             if var == 0:
                 table[line][col].config(bg=color, text="")
             else:
                 table[line][col].config(bg=color, text=var)
-    label_score.config(text=f"Score: {score}")                  # Met à jour le score affiché
-    label_score_max.config(text=f"Score max: {max(score, best)}")   # Met à jour le score maximum affiché
+    label_score.config(text=f"Score: {score}")                          # Met à jour le score affiché
+    label_score_max.config(text=f"Score max: {max(score, best)}")       # Met à jour le score maximum affiché
 
 # Fonction permettant de faire apparaître un message de victoire ou de défaite
 def show_message(text):
     msg_label.config(text=text)
     msg_label.place(x=25, y=TOP, width=355, height=315)
-    msg_label.lift()                                            # Passe le message par-dessus le tableau de jeu
+    msg_label.lift()    # Passe le message par-dessus le tableau de jeu
 
 # Fonction permettant de cacher le message de victoire ou de défaite
 def hide_message():
-    msg_label.place_forget()                                    # Supprime le message de victoire ou de défaite s'il est affiché
-    bt_continue.place_forget()                                  # Supprime le bouton Continue s'il est affiché
+    msg_label.place_forget()    # Supprime le message de victoire ou de défaite s'il est affiché
+    bt_continue.place_forget()  # Supprime le bouton Continue s'il est affiché
 
 
 # Apparition aléatoire d'une tuile de 2 ou de 4 dans le tableau de jeu
@@ -124,18 +124,18 @@ def spawn_tile():
 # Tasse une rangée de 4 cases vers le début de la liste et fusionne les tuiles identiques
 def tasse_4(row):
     global score
-    tiles = [x for x in row if x != 0]                          # Enlève les cases vides
+    tiles = [x for x in row if x != 0]   # Enlève les cases vides
     result = []
     i = 0
     while i < len(tiles):
-        if i + 1 < len(tiles) and tiles[i] == tiles[i + 1]:     # Deux tuiles identiques : fusion
+        if i + 1 < len(tiles) and tiles[i] == tiles[i + 1]:  # Deux tuiles identiques : fusion
             result.append(tiles[i] * 2)
             score += tiles[i] * 2
             i += 2
         else:
             result.append(tiles[i])
             i += 1
-    result += [0] * (4 - len(result))                           # Complète avec des cases vides
+    result += [0] * (4 - len(result))    # Complète avec des cases vides
     return result
 
 # Déplacement des tuiles vers la gauche, la droite, le haut et le bas
@@ -271,5 +271,5 @@ bt_continue = tk.Button(root, text="Continue", command=continu, font=("Arial", 1
 # Appel des fonctions pour le fonctionnement du jeu
 best = load_best()
 restart()
-root.protocol("WM_DELETE_WINDOW", on_close)                     # Sauvegarde le meilleur score à la fermeture de la fenêtre
+root.protocol("WM_DELETE_WINDOW", on_close)    # Sauvegarde le meilleur score à la fermeture de la fenêtre
 root.mainloop() # Boucle principale de la fenêtre de jeu
