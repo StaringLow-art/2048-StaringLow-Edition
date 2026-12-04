@@ -41,6 +41,7 @@ Le but est de fusionner les tuiles identiques jusqu'à atteindre **2048**. Une f
 | Élément | Rôle |
 |---|---|
 | `sources/` | Dossier contenant les sources liées au code (media/images/ et media/icons/). |
+| `LICENSE` | Licence MIT du projet (conditions de réutilisation du code). |
 | `.gitignore` | Contient tous les éléments à ne pas inclure dans le repository GitHub. |
 | `main.py` | Contient le code complet du jeu. |
 | `README.md` | Ce que vous lisez actuellement. |
